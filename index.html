@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magenta AI Music Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/es6/core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/es6/music_rnn.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <h1>🎵 AI Music Generator</h1>
+      <p class="subtitle">Generate melodies with Magenta.js and play them in your browser.</p>
+
+      <div class="controls">
+        <label for="lyrics">Lyrics:</label>
+        <textarea
+          id="lyrics"
+          rows="5"
+          placeholder="Type your lyrics here...\nExample:\nShine on through the night\nLet the rhythm guide my heart"
+        >Shine on through the night
+Let the rhythm guide my heart
+Every beat becomes a spark
+We are singing in the dark</textarea>
+
+        <label for="temperature">Creativity (temperature): <span id="tempValue">1.1</span></label>
+        <input id="temperature" type="range" min="0.6" max="1.8" step="0.1" value="1.1" />
+
+        <label for="steps">Generated steps:</label>
+        <select id="steps">
+          <option value="32">32</option>
+          <option value="48">48</option>
+          <option value="64" selected>64</option>
+          <option value="96">96</option>
+        </select>
+
+        <div class="buttons">
+          <button id="initBtn">Load Model</button>
+          <button id="generateBtn" disabled>Generate Melody</button>
+          <button id="playBtn" disabled>Play Song</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="downloadBtn" disabled>Download MIDI</button>
+        </div>
+      </div>
+
+      <pre id="status">Click "Load Model" to begin.</pre>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
