@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyric to Song Generator (Magenta.js)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/es6/core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@magenta/music@1.23.1/es6/music_rnn.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <h1>🎵 Lyric to Song Generator</h1>
+      <p>
+        Type your lyrics, then click <strong>Generate Song</strong>. The app uses
+        Magenta.js to generate a melody and aligns your words to each note.
+      </p>
+
+      <label for="lyrics">Lyrics</label>
+      <textarea
+        id="lyrics"
+        rows="8"
+        placeholder="Example: 
+I walk through neon city lights,
+A broken heart that still ignites..."
+      ></textarea>
+
+      <div class="controls">
+        <button id="generate">Generate Song</button>
+        <button id="play" disabled>Play</button>
+        <button id="stop" disabled>Stop</button>
+        <button id="download" disabled>Download</button>
+      </div>
+
+      <div class="options">
+        <label for="lengthMinutes">Output length (minutes, max 10)</label>
+        <input id="lengthMinutes" type="number" min="1" max="10" value="1" />
+      </div>
+
+      <section class="instruments">
+        <h2>Instruments (choose one, many, or all)</h2>
+        <label class="instrument-item">
+          <input type="checkbox" id="allInstruments" />
+          <span>All instruments</span>
+        </label>
+        <div id="instrumentList" class="instrument-grid"></div>
+      </section>
+
+      <p id="status" class="status">Model not initialized.</p>
+
+      <section>
+        <h2>Generated Preview</h2>
+        <ul id="preview" class="preview-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
